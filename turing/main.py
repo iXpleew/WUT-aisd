@@ -1,12 +1,7 @@
-import sys
 from collections import deque
 
-def solve():
-    if len(sys.argv) < 3:
-        return
-    
-    initial_tape = list(sys.argv[1])
-    transitions_file = sys.argv[2]
+def solve(tape_input, transitions_file):
+    initial_tape = list(tape_input)
     
     transitions = {}
     with open(transitions_file, 'r') as f:
@@ -20,8 +15,12 @@ def solve():
                 
     def state_to_string(tape, head, state):
         tape_str = "".join(tape)
+        min_len = head + 1
+        trimmed = tape_str.rstrip('_')
+        if len(trimmed) < min_len:
+            trimmed = tape_str[:min_len]
         head_str = " " * head + "^"
-        return f"{tape_str} {state}\n{head_str}"
+        return f"{trimmed} {state}\n{head_str}"
 
     queue = deque()
     queue.append((initial_tape, 0, 'init', [state_to_string(initial_tape, 0, 'init')]))
@@ -57,6 +56,3 @@ def solve():
                 new_path = list(path)
                 new_path.append(state_to_string(new_tape, new_head, ns))
                 queue.append((new_tape, new_head, ns, new_path))
-
-if __name__ == '__main__':
-    solve()
