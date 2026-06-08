@@ -1,0 +1,4 @@
+init A B R init
+init A C * halt
+init B B R init
+init _ _ * halt
